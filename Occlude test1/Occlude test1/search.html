@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Occlude</title>
+    <meta name="description" content="Browse and request available dental patient cases as an OCCLUDE student.">
+    <!-- EmailJS SDK — must be a regular script, loaded BEFORE the ES-module -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ── Page header ──────────────────────────────────────── */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .header h1 { color: var(--primary); font-size: 1.5rem; }
+        .user-id {
+            background: #eff6ff;
+            color: var(--primary);
+            border: 1px solid #bfdbfe;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* ── Stats cards ──────────────────────────────────────── */
+        .stats-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .stat-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            flex: 1;
+            min-width: 160px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--secondary);
+        }
+        .stat-box h3 { margin: 0; color: #718096; font-size: 14px; }
+        .stat-box p  { margin: 10px 0 0; font-size: 24px; font-weight: bold; color: var(--primary); }
+
+        /* ── Filter bar ───────────────────────────────────────── */
+        .filter-bar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            background: white;
+            padding: 14px 18px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+        .filter-bar label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #718096;
+            align-self: center;
+            white-space: nowrap;
+        }
+        /* IDs caseType & availability are wired to applyFilters() in search.js */
+        .filter-bar select,
+        .filter-bar input[type="text"] {
+            flex: 1;
+            min-width: 150px;
+            padding: 9px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            color: #0f172a;
+            background: #f8fafc;
+            outline: none;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+        .filter-bar select:focus,
+        .filter-bar input[type="text"]:focus { border-color: var(--secondary); }
+
+        /* ── Section heading ──────────────────────────────────── */
+        .cases-heading {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 18px;
+        }
+
+        /* ── Cases grid ───────────────────────────────────────── */
+        /* ID is casesContainer — targeted by renderCards() in search.js */
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        /* ── Case card ────────────────────────────────────────── */
+        .case-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .case-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.1);
+        }
+
+        .case-tag {
+            display: inline-block;
+            background: #e6fffa;
+            color: #2c7a7b;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .case-card h4 {
+            margin: 15px 0 5px;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .case-info {
+            font-size: 13px;
+            color: #4a5568;
+            margin-bottom: 5px;
+            line-height: 1.5;
+        }
+
+        /* class="view-btn" — targeted by event delegation in search.js */
+        .view-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 600;
+            font-family: inherit;
+            transition: background 0.2s;
+        }
+        .view-btn:hover    { background: var(--secondary); }
+        .view-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+
+        /* ── Toast notification ───────────────────────────────── */
+        /* ID="toast" is required by showToast() in search.js */
+        .toast {
+            visibility: hidden;
+            min-width: 260px;
+            background: var(--secondary);
+            color: #fff;
+            text-align: center;
+            border-radius: 10px;
+            padding: 14px 20px;
+            position: fixed;
+            z-index: 9999;
+            left: 50%;
+            bottom: 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s, bottom 0.3s;
+            box-shadow: 0 6px 20px rgba(56,178,172,0.35);
+        }
+        .toast.show { visibility: visible; opacity: 1; bottom: 50px; }
+
+
+    </style>
+</head>
+<body>
+    <button class="mobile-menu-btn">☰</button>
+
+    <!-- Toast — ID must stay "toast" for showToast() in search.js -->
+    <div id="toast" class="toast"></div>
+
+    <!-- ══════════════════════════════════════════════════════
+         SIDEBAR
+    ══════════════════════════════════════════════════════ -->
+    <div class="sidebar">
+        <img src="logo.png" alt="Occlude Logo"
+             onclick="window.location.href='index.html'"
+             style="width: 100%; max-width: 220px; display: block; margin: 25px auto 30px auto; cursor: pointer; transition: transform 0.3s, opacity 0.3s;"
+             onmouseover="this.style.opacity=0.8; this.style.transform='scale(1.02)';"
+             onmouseout="this.style.opacity=1; this.style.transform='scale(1)'">
+
+        <div class="nav-item" onclick="window.location.href='dashboard.html'">My Profile</div>
+        <div class="nav-item" onclick="window.location.href='my_cases.html'">My Cases</div>
+        <div class="nav-item active" onclick="window.location.href='search.html'">Available Cases</div>
+        <div class="nav-item">Market Insights</div>
+        <div class="nav-item" onclick="window.location.href='profile-settings.html'">Profile Settings</div>
+
+        <div class="sidebar-footer">
+            <!-- ID="logoutBtn" — wired to signOut() in search.js -->
+            <button id="logoutBtn">Sign Out</button>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         MAIN CONTENT
+    ══════════════════════════════════════════════════════ -->
+    <div class="main-content">
+
+        <!-- Header -->
+        <div class="header">
+            <!-- ID="welcomeUser" — text injected by auth guard in search.js -->
+            <h1 id="welcomeUser">Welcome, Student</h1>
+            <div class="user-id">ID: #2026BIS</div>
+        </div>
+
+        <!-- Stats -->
+        <!-- Stats -->
+<div class="stats-container">
+
+    <div class="stat-box">
+        <h3>Available Cases</h3>
+        <p id="statAvailable">—</p>
+    </div>
+
+    <div class="stat-box">
+        <h3>Total Patients</h3>
+        <p id="totalPatients">0</p>
+    </div>
+
+    <div class="stat-box">
+        <h3>Most Needed</h3>
+        <p style="font-size:1.2rem;">Extraction</p>
+    </div>
+
+</div>
+
+        <!-- Filter bar — select IDs are wired to applyFilters() in search.js -->
+        <div class="filter-bar">
+            <label>🔍 Filter:</label>
+
+            <select id="caseType">
+                <option value="">All Procedures</option>
+                <option value="endo">Endodontics (Nerve)</option>
+                <option value="surgery">Surgery (Extraction)</option>
+                <option value="operative">Operative (Filling)</option>
+                <option value="perio">Perio / Scaling</option>
+            </select>
+
+            <select id="availability">
+                <option value="">Any Day</option>
+                <option value="sat">Saturday</option>
+                <option value="sun">Sunday</option>
+                <option value="mon">Monday</option>
+                <option value="tue">Tuesday</option>
+                <option value="wed">Wednesday</option>
+                <option value="thu">Thursday</option>
+            </select>
+
+            <input type="text" id="locationFilter" placeholder="📍 Location (e.g. Maadi)">
+        </div>
+
+        <h2 class="cases-heading">Latest Clinical Cases</h2>
+
+        <!-- Cases grid — ID="casesContainer" targeted by renderCards() in search.js -->
+        <div id="casesContainer" class="cases-grid"></div>
+
+    </div><!-- /.main-content -->
+
+    <!-- Firebase Search module — type="module" is required -->
+    <script type="module" src="js/search.js"></script>
+</body>
+</html>

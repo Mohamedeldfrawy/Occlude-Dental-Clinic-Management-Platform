@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | OCCLUDE</title>
+    <style>
+        :root { --navy: #002366; --mint: #00BFA5; --bg: #f0f2f5; }
+        
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
+
+        .signup-container { 
+            background: white; padding: 40px; border-radius: 20px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); 
+            width: 100%; max-width: 500px; box-sizing: border-box; 
+        }
+
+        h2 { color: var(--navy); text-align: center; margin-bottom: 10px; }
+        p.subtitle { text-align: center; color: #666; margin-bottom: 30px; font-size: 0.9rem; }
+
+        .form-group { margin-bottom: 20px; width: 100%; display: flex; flex-direction: column; }
+        
+        label { color: var(--navy); font-weight: bold; margin-bottom: 8px; font-size: 0.9rem; }
+        
+        input, select { 
+            padding: 12px; border: 1px solid #ddd; border-radius: 8px; 
+            background: #f8f9fa; font-size: 1rem; width: 100%; box-sizing: border-box;
+        }
+
+        /* تنسيق بوكس الرفع */
+        .file-upload { 
+            border: 2px dashed #ccc; padding: 20px; text-align: center; 
+            border-radius: 8px; cursor: pointer; color: #777; transition: 0.3s;
+        }
+        .file-upload:hover { border-color: var(--mint); background: #f0fffb; }
+
+        /* Upload progress bar */
+        #uploadProgress {
+            display: none;
+            margin-top: 10px;
+        }
+        #uploadProgress .bar-track {
+            background: #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+            height: 10px;
+        }
+        #progressBar {
+            height: 10px;
+            width: 0%;
+            background: var(--mint);
+            border-radius: 6px;
+            transition: width 0.3s;
+            text-indent: -9999px; /* hide percentage text inside bar */
+        }
+
+        .signup-btn { 
+            background: var(--navy); color: white; border: none; padding: 15px; 
+            width: 100%; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px;
+            transition: 0.3s;
+        }
+        .signup-btn:hover    { background: #001a4d; }
+        .signup-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+        .footer-link { text-align: center; margin-top: 20px; font-size: 0.9rem; color: #666; }
+        .footer-link a { color: var(--navy); text-decoration: none; font-weight: bold; }
+        
+        #message { font-size: 0.8rem; margin-top: 5px; }
+
+        /* Alert boxes */
+        .alert {
+            display: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+        }
+        #signupError   { background:#ffeaea; color:#c0392b; border:1px solid #f5c6cb; }
+        #signupSuccess { background:#e6fff9; color:#00796b; border:1px solid #b2dfdb; }
+    </style>
+</head>
+<body>
+
+<div class="signup-container">
+    <h2>Student Registration</h2>
+    <p class="subtitle">Join OCCLUDE to find your clinical cases</p>
+
+    <!-- Alert boxes (shown/hidden by signup.js) -->
+    <div id="signupError"   class="alert"></div>
+    <div id="signupSuccess" class="alert"></div>
+
+    <!--
+        CHANGES vs. original:
+          • Removed action="dashboard.html"  – JS handles redirect
+          • Added id to form, all inputs, and submit button
+    -->
+    <form id="studentForm">
+        <div class="form-group">
+            <label for="studentName">Full Name</label>
+            <input type="text" id="studentName" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="studentEmail">University Email</label>
+            <input type="email" id="studentEmail" placeholder="example@univ.edu.eg" required>
+        </div>
+
+
+        <div class="form-group" style="margin-bottom: 15px;">
+            <label for="signup-id-number" style="display: block; font-weight: 600; color: #1a365d; margin-bottom: 8px;">Student ID Number</label>
+            <input type="text" inputmode="numeric" pattern="[0-9]*" id="signup-id-number" placeholder="Enter your academic ID numbers only" required
+                   style="width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 6px; box-sizing: border-box;">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 15px;">
+            <label for="signup-uni" style="display: block; font-weight: 600; color: #1a365d; margin-bottom: 8px;">University Name</label>
+            <input type="text" id="signup-uni" placeholder="e.g. Tanta University" required
+                   style="width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 6px; box-sizing: border-box;">
+        </div>
+
+        <div style="display: flex; gap: 15px; margin-bottom: 15px;">
+            <div class="form-group" style="flex: 1;">
+                <label for="signup-level" style="display: block; font-weight: 600; color: #1a365d; margin-bottom: 8px;">Academic Level</label>
+                <select id="signup-level" required style="width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 6px; box-sizing: border-box; background-color: white; font-family: inherit; color: #333;">
+                    <option value="" disabled selected>Select level...</option>
+                    <option value="Level 1">Level 1</option>
+                    <option value="Level 2">Level 2</option>
+                    <option value="Level 3">Level 3</option>
+                    <option value="Level 4">Level 4</option>
+                    <option value="Level 5">Level 5</option>
+                </select>
+            </div>
+            <div class="form-group" style="flex: 1;">
+                <label for="signup-gov" style="display: block; font-weight: 600; color: #1a365d; margin-bottom: 8px;">Governorate</label>
+                <input type="text" id="signup-gov" placeholder="e.g. Gharbia" required
+                       style="width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 6px; box-sizing: border-box;">
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 15px;">
+            <label for="signup-phone" style="display: block; font-weight: 600; color: #1a365d; margin-bottom: 8px;">Phone Number</label>
+            <input type="tel" id="signup-phone" placeholder="e.g. 01012345678" required
+                   style="width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 6px; box-sizing: border-box;">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Create Password</label>
+            <input type="password" id="password" placeholder="••••••••" required>
+        </div>
+
+        <div class="form-group">
+            <label for="confirm_password">Confirm Password</label>
+            <input type="password" id="confirm_password" placeholder="••••••••" required>
+            <small id="message"></small>
+        </div>
+
+        <button type="submit" id="signupBtn" class="signup-btn">Create Account</button>
+
+        <div class="footer-link">
+            Already have an account? <a href="login.html">Login here</a>
+        </div>
+    </form>
+</div>
+
+<!-- ── Firebase JS (module) ── -->
+<script type="module" src="js/signup.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,444 @@
+/* ══════════════════════════════════════════════════════
+   GLOBAL VARIABLES & RESETS
+══════════════════════════════════════════════════════ */
+:root {
+    --primary: #2a407c;
+    --secondary: #38b2ac;
+    --navy: #002366;
+    --mint: #00BFA5;
+    --bg: #f4f7f6;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Cairo', sans-serif !important;
+    background: var(--bg);
+    color: #333;
+    display: flex;
+    visibility: hidden;
+    /* revealed by profile.js after auth */
+}
+
+/* ══════════════════════════════════════════════════════
+   SIDEBAR (Shared across dashboard, my_cases, search, profile-settings)
+══════════════════════════════════════════════════════ */
+.sidebar {
+    width: 250px;
+    background: var(--primary);
+    color: white;
+    height: 100vh;
+    padding: 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+}
+
+.nav-item {
+    padding: 15px 0;
+    cursor: pointer;
+    border-bottom: 0.5px solid #3e5697;
+    opacity: 0.8;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    text-align: left;
+    transition: opacity 0.2s, color 0.2s;
+}
+
+.nav-item:hover {
+    opacity: 1;
+    color: var(--secondary);
+}
+
+.nav-item.active {
+    opacity: 1;
+    color: var(--secondary);
+    font-weight: 700 !important;
+}
+
+.sidebar-footer,
+.logout-section {
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.logout-section button,
+.sidebar-footer button,
+.sign-out-btn,
+#logoutBtn {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    color: #e2e8f0 !important;
+    /* Soft white/gray */
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 8px !important;
+    padding: 10px 15px !important;
+    width: 100% !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+}
+
+.logout-section button:hover,
+.sidebar-footer button:hover,
+.sign-out-btn:hover,
+#logoutBtn:hover {
+    background-color: #dc3545 !important;
+    /* Elegant danger red */
+    color: #ffffff !important;
+    border-color: #dc3545 !important;
+    box-shadow: 0 4px 6px rgba(220, 53, 69, 0.2) !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   MAIN CONTENT WRAPPERS
+══════════════════════════════════════════════════════ */
+.main-content,
+.dashboard-content,
+.search-content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+/* ══════════════════════════════════════════════════════
+   GLOBAL TABLE STYLES
+══════════════════════════════════════════════════════ */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 20px;
+}
+
+table {
+    min-width: 650px;
+    /* Forces table to keep its shape, enabling scrolling */
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Style for the Hamburger Button */
+.mobile-menu-btn {
+    display: none;
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1001;
+    /* Always on top */
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* ══════════════════════════════════════════════════════
+   MOBILE RESPONSIVENESS
+══════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+    .mobile-menu-btn {
+        display: block !important;
+        background: transparent !important;
+        color: var(--navy) !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        font-size: 32px !important;
+        top: 5px !important;
+        /* Move icon up */
+        left: 15px !important;
+    }
+
+    /* Ensure the title container is pushed down enough to clear the icon */
+    .page-header,
+    .header-row,
+    h1,
+    h2 {
+        margin-top: 40px !important;
+    }
+
+    .main-content,
+    .dashboard-content,
+    .profile-content,
+    .search-content {
+        padding-top: 60px !important;
+    }
+
+    body {
+        flex-direction: column !important;
+    }
+
+    .sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        left: -260px !important;
+        /* Hidden off-screen by default */
+        width: 250px !important;
+        height: 100vh !important;
+        flex-direction: column !important;
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        z-index: 1000 !important;
+        transition: left 0.3s ease-in-out !important;
+        box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .sidebar.active {
+        left: 0 !important;
+        /* Slide in when active */
+    }
+
+    .nav-item {
+        margin: 5px !important;
+        padding: 8px 12px !important;
+        font-size: 14px !important;
+        border-radius: 6px !important;
+    }
+
+    .logout-section,
+    .sidebar-footer {
+        width: 100% !important;
+        padding: 10px !important;
+        margin-top: 10px !important;
+    }
+
+    .main-content,
+    .dashboard-content,
+    .page-content {
+        width: 100% !important;
+        margin-left: 0 !important;
+        padding: 15px !important;
+    }
+
+    /* Make cards fit mobile screens */
+    .cards-container,
+    .settings-container,
+    div[style*="max-width: 550px"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 10px !important;
+    }
+
+    /* Fix mobile table buttons */
+    tr td:last-child {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    tr td:last-child button,
+    tr td:last-child .btn {
+        width: 100%;
+        padding: 6px 10px !important;
+        font-size: 12px !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    tr td:last-child button i,
+    tr td:last-child button svg,
+    tr td:last-child .btn i {
+        font-size: 12px !important;
+    }
+
+    /* 1. Global Spacing & Typography */
+    .main-content,
+    .dashboard-content,
+    .search-content,
+    .profile-content {
+        padding: 10px !important;
+    }
+
+    h1,
+    h2 {
+        font-size: 22px !important;
+        margin-bottom: 10px !important;
+    }
+
+    /* 2. Forms, Inputs, and Filters */
+    input,
+    select,
+    textarea {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .filters-container,
+    .search-bar,
+    .filter-group {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+        width: 100% !important;
+    }
+
+    /* 3. Settings & Profile Cards */
+    .settings-card,
+    .info-card {
+        padding: 15px !important;
+        margin-bottom: 15px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 4. Modals / Popups */
+    #customConfirmModal>div,
+    .modal-content {
+        width: 90% !important;
+        max-width: 90% !important;
+        padding: 20px !important;
+        margin: 20px auto !important;
+    }
+
+    /* 5. Elegant Data Tables (Horizontal Scroll Polish) */
+    .table-container,
+    .table-wrapper {
+        width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        display: block !important;
+        /* Crucial for scrolling */
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+        border-radius: 10px !important;
+        margin-bottom: 25px !important;
+        /* Scroll hint gradients */
+        background: linear-gradient(to right, white 30%, rgba(255, 255, 255, 0)),
+            linear-gradient(to right, rgba(255, 255, 255, 0), white 70%) 100% 0,
+            radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.06), transparent),
+            radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.06), transparent) 100% 0 !important;
+        background-repeat: no-repeat !important;
+        background-size: 40px 100%, 40px 100%, 14px 100%, 14px 100% !important;
+        background-attachment: local, local, scroll, scroll !important;
+    }
+
+    table {
+        min-width: 750px !important;
+        /* Force table to be wider than mobile screen to trigger scroll */
+        width: 100% !important;
+    }
+
+    table th,
+    table td {
+        white-space: nowrap !important;
+        padding: 12px 16px !important;
+        font-size: 14px !important;
+        /* Slightly larger for readability */
+        font-weight: 500 !important;
+        /* Thicker weight to counteract mobile rendering */
+        -webkit-font-smoothing: antialiased !important;
+    }
+
+    table th {
+        font-weight: 700 !important;
+        /* Ensure headers are distinctly bold */
+    }
+
+    /* 6. Modern Stats Strip (Native App Feel) */
+    .stats-strip,
+    .stats-container {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 8px !important;
+        margin-bottom: 20px !important;
+    }
+
+    .stat-pill,
+    .stat-box {
+        min-width: 0 !important;
+        padding: 12px 6px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        border-top-width: 2px !important;
+    }
+
+    .stat-pill p,
+    .stat-box h3 {
+        font-size: 0.65rem !important;
+        text-align: center !important;
+        margin-bottom: 2px !important;
+        letter-spacing: 0.02em !important;
+    }
+
+    .stat-pill h3,
+    .stat-box p {
+        font-size: 1.25rem !important;
+        margin-top: 0 !important;
+        text-align: center !important;
+    }
+
+    /* 7. Force Profile Cards to Stack Vertically */
+    .dashboard-content>div:nth-of-type(2) {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 15px !important;
+    }
+
+    .dashboard-content>div:nth-of-type(2)>div {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* 8. Protect Badges and Pills from breaking */
+    #prof-verified span,
+    #specialty-focus {
+        white-space: nowrap !important;
+        /* Prevent text from wrapping to the next line */
+        display: inline-block !important;
+        padding: 6px 12px !important;
+        border-radius: 20px !important;
+        /* Ensure pill shape */
+        font-size: 12px !important;
+        line-height: 1.5 !important;
+        text-align: center !important;
+        width: auto !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+
+    /* 9. Fix Header Overlap (Avatar and Menu) */
+    .dashboard-content>div:nth-of-type(1) {
+        margin-top: 20px !important;
+        flex-direction: column !important;
+        /* Stack avatar on top of name/email */
+        align-items: center !important;
+        text-align: center !important;
+        padding-top: 15px !important;
+    }
+
+    #prof-avatar {
+        width: 130px !important;
+        height: 130px !important;
+        margin-top: 40px !important;
+        margin-bottom: 15px !important;
+        font-size: 3.5rem !important; /* Scale font size for the larger circle */
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+}

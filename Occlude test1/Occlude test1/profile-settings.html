@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Settings | Occlude</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+
+        /* ══════════════════════════════════════════════════════
+           MAIN CONTENT
+        ══════════════════════════════════════════════════════ */
+        .main-content {
+            margin-left: 270px;
+            padding: 30px;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        .header h1 {
+            color: var(--primary);
+            margin-bottom: 30px;
+        }
+
+        /* Grid */
+        .settings-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            max-width: 550px;
+            margin: 0;
+            width: 100%;
+        }
+
+        .card {
+            width: 100%;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--primary);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        /* Form elements */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+            color: #718096;
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        .btn-save {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-save:hover {
+            background: #2c9a94;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: #1e2f5e;
+        }
+
+        /* ── Toast ────────────────────────────────────────────── */
+        .toast {
+            visibility: hidden;
+            min-width: 260px;
+            background: var(--secondary);
+            color: #fff;
+            text-align: center;
+            border-radius: 10px;
+            padding: 14px 20px;
+            position: fixed;
+            z-index: 9999;
+            left: 50%;
+            bottom: 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s, bottom 0.3s;
+            box-shadow: 0 6px 20px rgba(56, 178, 172, 0.35);
+        }
+
+        .toast.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 50px;
+        }
+
+
+    </style>
+</head>
+
+<body>
+    <button class="mobile-menu-btn">☰</button>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- ══════════════════════════════════════════════════════
+         SIDEBAR
+    ══════════════════════════════════════════════════════ -->
+    <div class="sidebar">
+        <div style="text-align: center; margin: 25px 0 30px 0;">
+            <img src="logo.png" alt="Occlude Logo" onclick="window.location.href='index.html'"
+                 style="width: 100%; max-width: 220px; cursor: pointer; transition: transform 0.3s, opacity 0.3s;"
+                 onmouseover="this.style.opacity=0.8; this.style.transform='scale(1.05)';"
+                 onmouseout="this.style.opacity=1; this.style.transform='scale(1)'">
+        </div>
+
+        <div class="nav-item" onclick="window.location.href='dashboard.html'">My Profile</div>
+        <div class="nav-item" onclick="window.location.href='my_cases.html'">My Cases</div>
+        <div class="nav-item" onclick="window.location.href='search.html'">Available Cases</div>
+        <div class="nav-item">Market Insights</div>
+        <div class="nav-item active" onclick="window.location.href='profile-settings.html'">Profile Settings</div>
+
+        <div class="logout-section" style="margin-top: auto; padding: 20px;">
+            <button id="logoutBtn" class="sign-out-btn">Sign Out</button>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         MAIN CONTENT
+    ══════════════════════════════════════════════════════ -->
+    <div class="main-content">
+        <div class="header">
+            <h1>Profile Settings</h1>
+        </div>
+
+        <div class="settings-grid">
+            <!-- Card 1: Account Information -->
+            <div class="card">
+                <h3>Account Information</h3>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="set-fullname" placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" id="set-phone" placeholder="e.g. 01012345678">
+                </div>
+                <div class="form-group">
+                    <label>Governorate</label>
+                    <input type="text" id="set-gov" placeholder="e.g. Cairo">
+                </div>
+                <div class="form-group">
+                    <label>City</label>
+                    <input type="text" id="set-city" placeholder="e.g. Maadi">
+                </div>
+            </div>
+
+            <!-- Card 2: Academic Settings -->
+            <div class="card" style="border-top-color: var(--secondary);">
+                <h3>Academic Settings</h3>
+                <div class="form-group">
+                    <label>University</label>
+                    <input type="text" id="set-uni" placeholder="e.g. Cairo University">
+                </div>
+                <div class="form-group">
+                    <label>Academic Level / Year</label>
+                    <select id="set-level">
+                        <option value="">Select Level</option>
+                        <option value="Level 1">Level 1</option>
+                        <option value="Level 2">Level 2</option>
+                        <option value="Level 3">Level 3</option>
+                        <option value="Level 4">Level 4</option>
+                        <option value="Level 5">Level 5</option>
+                        <option value="Intern">Intern</option>
+                        <option value="Postgraduate">Postgraduate</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Card 3: Clinical Target -->
+            <div class="card">
+                <h3>Clinical Target</h3>
+                <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 15px;">
+                    Update your total required cases for the academic year.
+                </p>
+                <div class="form-group">
+                    <label>Total Cases Requirement</label>
+                    <input type="number" id="set-req" min="1" placeholder="e.g. 20">
+                </div>
+                <!-- Save button specific to Clinical Target, but we will wire it to update all -->
+                <button id="btnSaveTarget" class="btn-save" style="width: 100%;">Save Requirement</button>
+            </div>
+
+            <!-- Card 4: Security -->
+            <div class="card" style="border-top-color: var(--secondary);">
+                <h3>Security</h3>
+                <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 15px;">
+                    Enter a new password to update your account security.
+                </p>
+                <div class="form-group">
+                    <label>New Password</label>
+                    <input type="password" id="set-pwd" placeholder="Leave blank to keep current">
+                </div>
+                <button id="btnSavePwd" class="btn-save btn-primary" style="width: 100%;">Update Password</button>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; text-align: right;">
+            <button id="btnSaveAll" class="btn-save" style="font-size: 1.05rem; padding: 12px 30px;">Save All Profile Changes</button>
+        </div>
+
+    </div>
+
+    <!-- Script -->
+    <script type="module" src="js/settings.js"></script>
+</body>
+
+</html>

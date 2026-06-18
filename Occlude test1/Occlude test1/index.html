@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>OCCLUDE | Your Perfect Dental Match</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        
+        :root {
+            --navy-blue: #002366;
+            --mint-green: #00BFA5;
+            --light-gray: #f8f9fa;
+            --white: #ffffff;
+        }
+
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-gray);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            /* هنا بتتحكمي في مقاس اللوجو */
+            height: 80px; 
+            width: auto;
+            display: block;
+        
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--navy-blue);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--mint-green);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero-text h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            color: var(--navy-blue);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 span {
+            color: var(--mint-green);
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 60px;
+        }
+
+        /* Cards Wrapper */
+        .selection-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 50px 30px;
+            border-radius: 25px;
+            width: 380px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            border-top: 8px solid transparent;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.12);
+        }
+
+        .student-card { border-top-color: var(--navy-blue); }
+        .patient-card { border-top-color: var(--mint-green); }
+
+        .card-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            color: var(--navy-blue);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        .card p {
+            color: #777;
+            margin-bottom: 35px;
+            min-height: 50px;
+        }
+
+        /* Buttons */
+        .cta-btn {
+            display: inline-block;
+            padding: 14px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .student-btn {
+            background: var(--navy-blue);
+            color: var(--white);
+        }
+
+        .patient-btn {
+            background: var(--mint-green);
+            color: var(--white);
+        }
+
+        .cta-btn:hover {
+            opacity: 0.9;
+            letter-spacing: 1px;
+        }
+
+        /* Footer */
+        .main-footer {
+            padding: 40px 0;
+            text-align: center;
+            background: #f1f1f1;
+            margin-top: 80px;
+            color: #888;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-text h1 { font-size: 2.5rem; }
+            .nav-links { display: none; } /* لإخفاء القائمة في الموبايل مؤقتاً */
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="logo.PNG" >
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-text">
+                <h1>Perfect <span>Alignment</span>.<br>Perfect Success.</h1>
+                <p>The professional platform connecting dental students with clinical cases.</p>
+            </div>
+
+            <div class="selection-wrapper">
+                
+                <div class="card student-card">
+                    <div class="card-icon">🎓</div>
+                    <h2>Dental Student</h2>
+                    <p>Access requirements and find clinical cases easily.</p>
+                    <a href="student-sinup.html" class="cta-btn student-btn">I am a Student</a>
+                </div>
+
+                <div class="card patient-card">
+                    <div class="card-icon">🏥</div>
+                    <h2>Patient</h2>
+                    <p>Receive supervised dental treatment at university clinics.</p>
+                    <a href="patient.html" class="cta-btn patient-btn">I am a Patient</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 <strong>OCCLUDE</strong>. Defining the Future of Dental Education.</p>
+    </footer>
+
+</body>
+</html>

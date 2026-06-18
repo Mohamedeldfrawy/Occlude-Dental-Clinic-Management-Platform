@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Preview - Occlude</title>
+    <style>
+        :root {
+            --primary: #002366;
+            --accent: #00BFA5;
+            --bg-color: #f4f7f6;
+            --text-main: #333;
+            --text-muted: #666;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .case-card {
+            background: #ffffff;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 550px;
+            box-sizing: border-box;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .header h2 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        #case-procedure {
+            background-color: #e6fffa;
+            color: #2c7a7b;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .info-group {
+            margin-bottom: 20px;
+        }
+
+        .info-group label {
+            display: block;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .info-group p {
+            margin: 0;
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            color: var(--text-main);
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .back-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-top: 30px;
+            transition: background 0.3s;
+            box-sizing: border-box;
+            cursor: pointer;
+            border: none;
+        }
+
+        .back-btn:hover {
+            background-color: #001a4d;
+        }
+
+        #loading-msg, #error-msg {
+            text-align: center;
+            font-weight: bold;
+            padding: 20px;
+            font-size: 1.1rem;
+        }
+
+        #loading-msg { color: var(--text-muted); }
+        #error-msg { color: #d32f2f; display: none; }
+        
+        #content { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="case-card">
+        <div id="loading-msg">Loading patient data...</div>
+        <div id="error-msg"></div>
+
+        <div id="content">
+            <div class="header">
+                <h2>Case Details</h2>
+                <span id="case-procedure">Loading...</span>
+            </div>
+
+            <div class="info-group">
+                <label>What are you suffering from? (الشكوى)</label>
+                <p id="case-complaint">—</p>
+            </div>
+
+            <div class="info-group">
+                <label>Age</label>
+                <p id="case-age">—</p>
+            </div>
+
+            <div class="info-group">
+                <label>Preferred Days</label>
+                <p id="case-days">—</p>
+            </div>
+
+            <div class="info-group">
+                <label>Additional Details</label>
+                <p id="case-details">—</p>
+            </div>
+
+            <div style="margin-top: 15px;">
+                <label style="display: block; font-size: 14px; font-weight: 600; color: #002366; margin-bottom: 5px;">X-Ray / Photo</label>
+                <div id="xray-container" style="text-align: center; background: #f9f9f9; padding: 10px; border-radius: 5px; border: 1px solid #ddd;">
+                   <p id="no-xray-msg" style="color: #666; font-size: 14px; margin: 0;">No image uploaded.</p>
+                   <img id="case-xray" src="" alt="X-Ray" style="max-width: 100%; max-height: 250px; border-radius: 8px; display: none; margin: 0 auto;">
+                </div>
+            </div>
+
+            <a href="search.html" class="back-btn">Back to Search</a>
+        </div>
+    </div>
+
+    <!-- Script tags at the bottom to ensure DOM is ready and modules load correctly -->
+    <script type="module" src="js/case-preview.js"></script>
+</body>
+</html>
